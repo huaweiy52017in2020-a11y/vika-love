@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f7">
+  <meta name="description" content="Маленькое послание для Вики: я тебя люблю на всех языках мира.">
+  <title>Вика.... 💗</title>
+  <style>
+    :root { color-scheme: light; font-family: Georgia, "Times New Roman", serif; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #563044;
+      background: radial-gradient(ellipse at 15% 20%, #fff 0, transparent 42%), linear-gradient(135deg, #fff5f7, #fce4ec 55%, #f6eaff);
+    }
+    .card {
+      position: relative;
+      width: min(90vw, 620px);
+      padding: clamp(2.5rem, 8vw, 5rem) 1.5rem;
+      text-align: center;
+      border: 1px solid rgb(255 255 255 / 75%);
+      border-radius: 32px;
+      background: rgb(255 255 255 / 66%);
+      box-shadow: 0 24px 80px rgb(113 58 87 / 13%);
+      backdrop-filter: blur(12px);
+    }
+    .heart { display: block; margin-bottom: 1rem; color: #e66a91; font: 2rem/1 sans-serif; }
+    h1 { margin: 0 0 2rem; font-size: clamp(2.2rem, 9vw, 4.5rem); font-weight: 400; letter-spacing: -.045em; }
+    .phrase {
+      min-height: 2.5em;
+      display: grid;
+      align-content: center;
+      color: #a33c68;
+      font-size: clamp(1.6rem, 6vw, 2.8rem);
+      line-height: 1.35;
+      transition: opacity 350ms ease, transform 350ms ease;
+    }
+    .phrase.changing { opacity: 0; transform: translateY(8px); }
+    .language { margin-top: .9rem; color: #977687; font: .8rem/1.4 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .dots { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .dots span { position: absolute; color: #e48aa8; opacity: .45; animation: float 12s linear infinite; }
+    .dots span:nth-child(1) { left: 12%; bottom: -2rem; font-size: 1.4rem; animation-delay: -2s; }
+    .dots span:nth-child(2) { left: 78%; bottom: -2rem; font-size: 2rem; animation-delay: -8s; }
+    .dots span:nth-child(3) { left: 48%; bottom: -2rem; font-size: 1rem; animation-delay: -5s; }
+    @keyframes float { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      .phrase { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dots" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
+  <main class="card">
+    <span class="heart" aria-hidden="true">♥</span>
+    <h1>Вика....</h1>
+    <div class="phrase" id="phrase" aria-live="polite" aria-atomic="true">Я тебя люблю</div>
+    <div class="language" id="language">на русском</div>
+  </main>
+  <script>
+    const phrases = [
+      ["Я тебя люблю", "на русском"],
+      ["I love you", "in English"],
+      ["Je t'aime", "en français"],
+      ["Te quiero", "en español"],
+      ["Ti amo", "in italiano"],
+      ["Ich liebe dich", "auf Deutsch"],
+      ["Eu te amo", "em português"],
+      ["Ik hou van jou", "in het Nederlands"],
+      ["Я тебе кохаю", "українською"],
+      ["Я цябе кахаю", "па-беларуску"],
+      ["Kocham cię", "po polsku"],
+      ["Miluji tě", "česky"],
+      ["Szeretlek", "magyarul"],
+      ["Σε αγαπώ", "στα ελληνικά"],
+      ["Seni seviyorum", "Türkçe"],
+      ["انا احبك", "بالعربية"],
+      ["愛してる", "日本語"],
+      ["사랑해", "한국어"],
+      ["我爱你", "中文"],
+      ["Mahal kita", "sa Filipino"],
+      ["நான் உன்னை காதலிக்கிறேன்", "தமிழில்"],
+      ["আমি তোমাকে ভালোবাসি", "বাংলায়"],
+      ["मैं तुमसे प्यार करता हूँ", "हिन्दी में"],
+      ["Aš tave myliu", "lietuviškai"],
+      ["Es tevi mīlu", "latviski"],
+      ["Ég elska þig", "á íslensku"],
+      ["Te iubesc", "în română"],
+      ["Volim te", "na hrvatskom"]
+    ];
+    const phrase = document.getElementById("phrase");
+    const language = document.getElementById("language");
+    let index = 0;
+    window.setInterval(() => {
+      phrase.classList.add("changing");
+      window.setTimeout(() => {
+        index = (index + 1) % phrases.length;
+        phrase.textContent = phrases[index][0];
+        language.textContent = phrases[index][1];
+        phrase.classList.remove("changing");
+      }, 350);
+    }, 2600);
+  </script>
+</body>
+</html>
